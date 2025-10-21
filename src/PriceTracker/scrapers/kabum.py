@@ -18,12 +18,12 @@ def product_kbm(url: str) -> Optional[Product]:
         
         name_tag = soup.find('h1', class_="text-sm desktop:text-xl text-black-800 font-bold desktop:font-bold")
         price_tag = soup.find('h4', class_="text-4xl text-secondary-500 font-bold transition-all duration-500")
-        rating_tag = soup.find('span', class_='ui-pdp-review__rating')
-        image_tag = soup.find('img', class_='ui-pdp-gallery__figure__image')
+        rating_div = soup.find('div', attrs={'data-testid': 'ratingStars'})
+        image_tag = soup.find('img', attrs={'data-testid': 'main-image'})
         
         name = name_tag.text.strip() if name_tag else None
         price_text = price_tag.text.strip() if price_tag else None
-        rating_text = rating_tag.text.strip() if rating_tag else "No rating"
+        rating_text = rating_div['aria-label'] if rating_div else "No rating"
         
         image_url = image_tag['src'] if image_tag else None
         
