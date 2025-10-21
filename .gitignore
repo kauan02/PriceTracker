@@ -1,0 +1,72 @@
+# ==================================
+# Ambientes Virtuais (O MAIS IMPORTANTE!)
+# Nunca coloque sua virtual env no Git.
+# ==================================
+venv/
+.venv/
+env/
+.env/
+virtualenv/
+
+# ==================================
+# Python (Arquivos de cache e build)
+# ==================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.pyd
+
+# Cache e relatórios de testes
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Distribuição / Build
+build/
+dist/
+*.egg-info/
+wheelhouse/
+sdist/
+
+# ==================================
+# Arquivos Sensíveis (SECRETS)
+# ==================================
+# Arquivo padrão para guardar senhas e chaves de API
+.env
+.env.*
+secrets.ini
+*.pem
+
+# ==================================
+# Saída do Projeto (Logs e Dados)
+# ==================================
+# A pasta que sugeri para salvar seus CSVs
+data/
+
+# Arquivos de log
+*.log
+logs/
+
+# ==================================
+# IDEs e Editores de Código
+# ==================================
+# VS Code
+.vscode/
+# PyCharm
+.idea/
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# ==================================
+# Arquivos do Sistema Operacional (OS)
+# ==================================
+# macOS
+.DS_Store
+._*
+.AppleDouble
+
+# Windows
+Thumbs.db
+desktop.ini
