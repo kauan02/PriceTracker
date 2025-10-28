@@ -21,18 +21,18 @@ def product_kbm(url: str) -> Optional[Product]:
         rating_div = soup.find('div', attrs={'data-testid': 'ratingStars'})
         image_tag = soup.find('img', attrs={'data-testid': 'main-image'})
         
-        name = name_tag.text.strip() if name_tag else None
+        name_text = name_tag.text.strip() if name_tag else None
         price_text = price_tag.text.strip() if price_tag else None
         rating_text = rating_div['aria-label'] if rating_div else "No rating"
         
         image_url = image_tag['src'] if image_tag else None
         
-        if not name or not price_text:
+        if not name_text or not price_text:
             print("Could not find name or price. Has the site layout changed?")
             return None
         
         product = Product(
-            name = name,
+            name = name_text,
             price_text = price_text,
             rating_text = rating_text,
             image_url = image_url,
